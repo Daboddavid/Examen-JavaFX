@@ -27,4 +27,9 @@ public class Accesorio extends Producto{
                 "tamano='" + tamano + '\'' +
                 '}';
     }
+
+    @Override
+    public String getCategoria(){
+        return "Accesorio";
+    }
 }

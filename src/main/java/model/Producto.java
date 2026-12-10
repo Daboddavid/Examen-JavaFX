@@ -70,6 +70,8 @@ public abstract class Producto implements Vendible{
                 '}';
     }
 
+    public abstract String getCategoria();
+
     @Override
     public int calcularTotal(int cantidad){
         return precio * cantidad;

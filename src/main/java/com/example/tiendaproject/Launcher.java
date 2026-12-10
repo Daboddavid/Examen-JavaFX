@@ -15,14 +15,21 @@ public class Launcher {
 
         ProductoController controlador = new ProductoController();
 
-        Accesorio accesorio = new Accesorio(
-                0, "Cama para mascotas", "Ambos", 12990, 8, "Grande"
-        );
+        for (Producto producto : controlador.listarProductos()) {
 
-        if (controlador.registrarProducto(accesorio)) {
-            System.out.println("Producto registrado correctamente");
-        } else {
-            System.out.println("Error al registrar producto");
+            if (producto.getId() == 3) {
+
+                int cantidad = 100;
+
+                if (controlador.venderProducto(producto, cantidad)) {
+
+                    System.out.println("Venta exitosa");
+                    System.out.println("Total: $" + producto.calcularTotal(cantidad));
+
+                } else {
+                    System.out.println("No se pudo realizar la venta");
+                }
+            }
         }
     }
 }

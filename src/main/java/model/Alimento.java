@@ -27,4 +27,9 @@ public class Alimento extends Producto{
                 "pesoKg=" + pesoKg +
                 '}';
     }
+
+    @Override
+    public String getCategoria(){
+        return "Alimento";
+    }
 }
