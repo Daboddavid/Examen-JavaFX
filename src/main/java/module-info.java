@@ -9,4 +9,6 @@ module com.example.tiendaproject {
 
     opens com.example.tiendaproject to javafx.fxml;
     exports com.example.tiendaproject;
+
+    opens model to javafx.base;
 }
