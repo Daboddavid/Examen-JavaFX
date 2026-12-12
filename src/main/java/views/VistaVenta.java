@@ -138,8 +138,16 @@ public class VistaVenta {
             Producto seleccionado = tabla.getSelectionModel().getSelectedItem();
             if (seleccionado != null && !txtCantiad.getText().trim().isEmpty()) {
                 try {
+
                     int cantidad = Integer.parseInt(txtCantiad.getText().trim());
-                    lbldetTotal.setText(String.valueOf(seleccionado.calcularTotal(cantidad)));
+                    if(cantidad>0){
+                        lbldetTotal.setText(String.valueOf(seleccionado.calcularTotal(cantidad)));
+                    }else{
+                        JOptionPane.showMessageDialog(null, "Advertencia: Caracteres incorrectos","Caracter invalido",1);
+
+                        lbldetTotal.setText("0");
+                    }
+
                 } catch (NumberFormatException e) {
                     lbldetTotal.setText("0");
                 }
@@ -159,6 +167,8 @@ public class VistaVenta {
                 int total = seleccionado.calcularTotal(cantidad);
                 lbldetTotal.setText(String.valueOf(total));
 
+
+
                 if (controler.venderProducto(seleccionado, cantidad)) {
                     JOptionPane.showMessageDialog(null, "Venta exitosa. Total: $" + total);
 
@@ -171,8 +181,14 @@ public class VistaVenta {
                     lbldetPesoTam.setText("");
                     txtCantiad.clear();
                     lbldetTotal.setText("0");
+
+
+                } else if (cantidad <= 0) {
+                    JOptionPane.showMessageDialog(null, "La cantidad debe ser mayor a 0.","CANTIDAD INVALIDA",1);
+                    lbldetTotal.setText("0");
+                    txtCantiad.clear();
                 } else {
-                    JOptionPane.showMessageDialog(null, "Stock insuficiente o cantidad inválida.","ERROR CANTIDAD",0);
+                    JOptionPane.showMessageDialog(null, "Stock insuficiente.","ERROR STOCK",0);
                 }
             } catch (NumberFormatException e) {
                 JOptionPane.showMessageDialog(null, "Ingresa un número válido en cantidad.","ERROR",0);
