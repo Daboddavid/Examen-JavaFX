@@ -162,7 +162,7 @@ public class VistaInventario {
         btnGuardar.setOnAction(event -> {
             if (txtNombre.getText().isEmpty() || ///Controla los campos vacios
                     cbEspecie.getValue() == null ||
-                    txtPeso.getText().isEmpty() ||
+                    txtPrecio.getText().isEmpty() ||
                     txtStock.getText().isEmpty()){
                 lblMensaje.setText("Debe completar todos los campos");
                 return;

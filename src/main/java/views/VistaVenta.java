@@ -2,7 +2,6 @@ package views;
 
 import controller.ProductoController;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -19,6 +18,7 @@ public class VistaVenta {
         ProductoController controler = new ProductoController();
         TableView<Producto> tabla = new TableView<>();
         tabla.setItems(controler.listarProductos());
+
         TableColumn<Producto,Integer> colId = new TableColumn<>("ID");
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
 
