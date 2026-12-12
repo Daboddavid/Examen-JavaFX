@@ -15,8 +15,10 @@ public class TiendaPrincipal {
     public void pantallaPrincipal(Stage stage) {
         Label lblTitulo = new Label("TIENDA DE MASCOTAS");
         lblTitulo.setFont(new Font("Arial",24));
+
         Label lblSubtitulo = new Label("Alimentos y accesorios para perros y gatos");
         lblSubtitulo.setTextFill(Color.GRAY);
+
         Button btnGestion = new Button("Gestionar productos");
         btnGestion.setOnAction(event->{
             VistaInventario cambioGestion = new VistaInventario();
@@ -42,10 +44,11 @@ public class TiendaPrincipal {
 
 
         VBox vbSeleccionPrin = new VBox(lblTitulo,lblSubtitulo,btnGestion,btnRealizarVenta);
-        vbSeleccionPrin.setPadding(new Insets(35));
+        vbSeleccionPrin.setPadding(new Insets(40,40,20,40));
         vbSeleccionPrin.setAlignment(Pos.CENTER);
-        vbSeleccionPrin.setSpacing(5);
-        Scene scenep = new Scene( vbSeleccionPrin,400,500);
+
+        vbSeleccionPrin.setSpacing(15);
+        Scene scenep = new Scene( vbSeleccionPrin,400,300);
         stage.setTitle("Tienda de mascotas");
         stage.setScene(scenep);
         stage.show();

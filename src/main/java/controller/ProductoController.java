@@ -144,8 +144,7 @@ public class ProductoController {
         for (Producto producto : listarProductos()) {
 
             if (especie.equals("Todos") ||
-                    producto.getEspecie().equals(especie) ||
-                    producto.getEspecie().equals("Ambos")) {
+                    producto.getEspecie().equalsIgnoreCase(especie)){
 
                 lista.add(producto);
             }
